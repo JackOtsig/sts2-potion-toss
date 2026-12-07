@@ -2,8 +2,6 @@
 
 A mod for Slay the Spire 2. [Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3821982161).
 
-**New and mostly untested.** Everything below is built, but it hasn't been played much yet. Please leave a comment if anything breaks.
-
 The potion menu keeps two buttons: **Toss** and Discard. Toss replaces Use and lets you aim the potion at anyone: yourself, your partner, any enemy, or the shopkeeper. To drink a potion yourself, toss it at yourself.
 
 ## What a toss does
@@ -24,6 +22,7 @@ Anything that helps an enemy or hurts a player asks "are you sure?" first. Potio
 - Foul Potion is left exactly as it is.
 - You can toss wherever you could use the potion. Selling works in any shop.
 - Playing solo outside a fight, there's nothing on screen to aim at yourself, so Toss just drinks it. In a shop you choose between drinking and selling.
+- Tossing at yourself, your partner, the usual enemies and the shopkeeper has had weeks of co-op play. Tosses that help an enemy or hurt a player have barely been used, so that's where a bug is most likely. If you find one, please leave a comment.
 - The mod's own text is in English or Simplified Chinese, following the game's language setting (Traditional Chinese too).
 
 It's meant to stay cooperative. You can toss anything at anyone, but there's never a reason to do it against your partner.
@@ -42,8 +41,6 @@ The code in this repo is under the [MIT license](LICENSE). This is an unofficial
 
 ## 简体中文
 
-**较新，大部分功能尚未经过测试。**遇到问题请留言。
-
 药水菜单保留两个按钮：“投掷”和“丢弃”。投掷取代了使用，可以把药水扔向任何人：自己、队友、任意敌人，或者商人。想自己喝，就扔向自己。
 
 - **扔向队友：**效果如同队友自己喝下。
@@ -52,7 +49,7 @@ The code in this repo is under the [MIT license](LICENSE). This is an unofficial
 - **作用于所有敌人的药水**会作用于目标所在一方的所有人。
 - **扔向商人：**出售药水，价格大约是商店售价的一半，确认前会显示价格。
 
-任何帮助敌人或伤害玩家的投掷都会先让你确认。
+任何帮助敌人或伤害玩家的投掷都会先让你确认。这类投掷用得较少，遇到问题请留言。
 
 多人游戏中，所有玩家都需要安装相同版本的本模组，否则无法加入。
 
