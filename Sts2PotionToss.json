@@ -1,0 +1,12 @@
+{
+  "id": "Sts2PotionToss",
+  "name": "Potion Toss",
+  "author": "Jack",
+  "description": "Toss any potion at anyone: yourself, your partner or any enemy, and sell potions by tossing them at the shopkeeper.",
+  "version": "0.3.2",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "min_game_version": "0.111.1",
+  "dependencies": []
+}
