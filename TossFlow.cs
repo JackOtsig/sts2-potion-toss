@@ -91,7 +91,8 @@ internal static class TossFlow
         {
             if (!Selling.CanSellHere(potion)) return;
             int price = Selling.PriceOf(potion);
-            if (!await Confirm.Ask(L.F("Sell {0} for {1} gold?", PotionName(potion), price),
+            if (ModMenuPage.AskBeforeSelling &&
+                !await Confirm.Ask(L.F("Sell {0} for {1} gold?", PotionName(potion), price),
                                    L.T("The shopkeeper buys it and the gold is yours. The potion is gone."),
                                    L.T("SELL")))
                 return;
@@ -113,14 +114,14 @@ internal static class TossFlow
 
         // 0.2.1: a "loses all its Block" toss at an
         // enemy with no Block does nothing, which looks broken. Say so before the potion is spent.
-        if (kind == TossRules.Kind.EnemyVersion &&
+        if (ModMenuPage.AskBeforeRiskyToss && kind == TossRules.Kind.EnemyVersion &&
             EnemyVersions.For(potion.Id.Entry).Effect == EnemyVersions.Effect.LoseAllBlock && target.Block <= 0 &&
             !await Confirm.Ask(Heading(potion, target),
                                L.T("It has no Block right now, so this would do nothing and use up the potion."),
                                L.T("TOSS ANYWAY")))
             return;
 
-        if (TossRules.NeedsConfirm(potion, kind) &&
+        if (ModMenuPage.AskBeforeRiskyToss && TossRules.NeedsConfirm(potion, kind) &&
             !await Confirm.Ask(Heading(potion, target), Warning(potion, target, kind), L.T("TOSS")))
         {
             Main.Logger.Info($"Toss of {potion.Id.Entry} at {target.LogName} cancelled.");

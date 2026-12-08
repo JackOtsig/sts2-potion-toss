@@ -43,5 +43,15 @@ internal static partial class L
         ["It will gain {0} to {1} Strength (random)."] = "它將隨機獲得{0}到{1}點力量。",
         ["It will gain or lose {0} to {1} Strength (random)."] = "它將隨機獲得或失去{0}到{1}點力量。",
         ["It will gain {0} Strength and {1} Block."] = "它將獲得{0}點力量和{1}點格擋。",
+
+        // SSMM: settings and Control Panel
+        ["Ask before a risky toss"] =
+            "有風險的投擲前先確認",
+        ["Checks with you before a toss that helps an enemy, hurts a player or does nothing."] =
+            "投擲會幫助敵人、傷害玩家或毫無效果時，先向你確認。",
+        ["Ask before selling"] =
+            "出售前先確認",
+        ["Shows the price before the shopkeeper takes the potion."] =
+            "商人收走藥水前先顯示價格。",
     };
 }
