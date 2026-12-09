@@ -50,13 +50,28 @@ internal static class Selling
         ["POTION_OF_DOOM"] = 20,
     };
 
-    internal static int PriceOf(PotionModel potion) =>
-        Tweaks.TryGetValue(potion.Id.Entry, out int price) ? price : Baseline(potion.Rarity);
+    /// <summary>MerchantPotionEntry's prices, before its 5% either way.</summary>
+    private static int ShopPrice(PotionRarity rarity) => rarity switch
+    {
+        PotionRarity.Rare => 100,
+        PotionRarity.Uncommon => 75,
+        _ => 50,
+    };
+
+    /// <summary>
+    /// The prices above are for the default of 50%, and move with the host's setting. The limit of
+    /// 75% also covers the tweaked ones, so a higher setting can't make buying and reselling pay.
+    /// </summary>
+    internal static int PriceOf(PotionModel potion)
+    {
+        int price = Tweaks.TryGetValue(potion.Id.Entry, out int tweaked) ? tweaked : Baseline(potion.Rarity);
+        return Math.Min(price * HostRules.Current.SellPercent / 50, ShopPrice(potion.Rarity) * 75 / 100);
+    }
 
     /// <summary>In a shop, out of combat, with the shopkeeper on screen (the same test Foul Potion uses).</summary>
     internal static bool CanSellHere(PotionModel potion)
     {
-        if (potion is FoulPotion || TossRules.InCombat) return false;
+        if (!HostRules.Current.SellPotions || potion is FoulPotion || TossRules.InCombat) return false;
         var owner = potion.Owner;
         if (owner is null || owner.Creature.IsDead || !owner.CanUseOrRemovePotions) return false;
         var room = owner.RunState.CurrentRoom;

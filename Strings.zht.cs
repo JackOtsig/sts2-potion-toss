@@ -53,5 +53,37 @@ internal static partial class L
             "出售前先確認",
         ["Shows the price before the shopkeeper takes the potion."] =
             "商人收走藥水前先顯示價格。",
+        ["Questions"] =
+            "確認提示",
+        ["Tossing at players"] =
+            "投向玩家",
+        ["Pass on Fairy in a Bottle"] =
+            "轉交瓶中精靈",
+        ["Toss it at another player with a free potion slot, and it moves to their belt."] =
+            "投向有空藥水欄位的其他玩家，它就會移到對方那裡。",
+        ["Harmful potions can hit players"] =
+            "有害藥水可以投向玩家",
+        ["Lets you aim Fire, Weak, Poison and other enemy potions at yourself or another player."] =
+            "可以把火焰、虛弱、毒等針對敵人的藥水投向自己或其他玩家。",
+        ["Tossing at enemies"] =
+            "投向敵人",
+        ["Player potions can hit enemies"] =
+            "玩家藥水可以投向敵人",
+        ["Lets you aim Strength, Block, Energy and other player potions at an enemy."] =
+            "可以把力量、格擋、能量等給玩家用的藥水投向敵人。",
+        ["Enemy version amount (%)"] =
+            "敵方版本的數值（%）",
+        ["Potions like Energy Potion have a simple enemy version, such as 2 Strength. This changes how much they get."] =
+            "能量藥水等藥水對敵人有簡單的敵方版本，例如2點力量。此項調整其數值大小。",
+        ["Selling"] =
+            "出售",
+        ["Sell potions to the shopkeeper"] =
+            "向商人出售藥水",
+        ["Foul Potion can always be thrown at the shopkeeper."] =
+            "惡臭藥水始終可以扔向商人。",
+        ["Selling price (% of the shop's price)"] =
+            "出售價格（商店售價的百分比）",
+        ["A few potions sell for a little more or less than this."] =
+            "少數藥水的價格會略高或略低。",
     };
 }

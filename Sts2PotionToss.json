@@ -3,7 +3,7 @@
   "name": "Potion Toss",
   "author": "Jack",
   "description": "Toss any potion at anyone: yourself, your partner or any enemy, and sell potions by tossing them at the shopkeeper.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,

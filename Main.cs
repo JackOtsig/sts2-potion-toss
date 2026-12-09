@@ -17,12 +17,13 @@ namespace Sts2PotionToss;
 /// join gate makes everyone run the same version.
 ///
 /// 0.3.0: the potion menu's Use button IS Toss (no third button).
+/// 0.5.0: settings for what can be tossed and sold, and for how much. The host's apply (HostRules).
 /// </summary>
 [ModInitializer(nameof(Initialize))]
 public static class Main
 {
     public const string ModId = "Sts2PotionToss";
-    public const string Version = "0.4.0";
+    public const string Version = "0.5.0";
     public const string VerifiedAgainstGameVersion = "0.111.1";
 
     public static StsLogger Logger { get; } = new(ModId, LogType.Generic);
@@ -36,6 +37,7 @@ public static class Main
                          Check(TossFlow.Resolve),
                          Check(Patches.TossButton.Resolve),
                          Check(OnUseIntercept.Resolve),
+                         Check(HostRules.Resolve),
                      })
             {
                 if (ok) continue;

@@ -123,7 +123,7 @@ internal static class TossButton
             if (use is null || potion is null || use.IsEnabled || potion.IsQueued) return;
 
             bool extra = Selling.CanSellHere(potion) ||
-                         (potion is FairyInABottle &&
+                         (potion is FairyInABottle && HostRules.Current is { PassFairy: true } or { PlayerPotionsAtEnemies: true } &&
                           potion.Owner is { CanUseOrRemovePotions: true } owner && !owner.Creature.IsDead);
             if (extra) use.Enable();
         }

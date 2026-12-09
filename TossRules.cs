@@ -15,6 +15,7 @@ namespace Sts2PotionToss;
 /// peer) and in the OnUse intercept (what the toss does). It depends only on the potion, its
 /// owner and the target, never on local UI state, so every peer accepts and resolves a toss the
 /// same way. A toss travels as the game's own UsePotionAction with the target attached.
+/// The settings it checks are the host's (HostRules).
 /// </summary>
 internal static class TossRules
 {
@@ -100,12 +101,13 @@ internal static class TossRules
         bool isEnemy = !target.IsPlayer && target.Side != owner.Side;
         bool isOtherPlayer = target.IsPlayer && target != owner;
         string id = potion.Id.Entry;
+        var rules = HostRules.Current;
 
         // Fairy in a Bottle is automatic, so the game never lets you use it on anyone.
         if (potion is FairyInABottle)
         {
-            if (isOtherPlayer) return target.Player!.HasOpenPotionSlots ? Kind.FairyToPartner : Kind.NotAllowed;
-            return isEnemy ? Kind.EnemyVersion : Kind.NotAllowed;
+            if (isOtherPlayer) return rules.PassFairy && target.Player!.HasOpenPotionSlots ? Kind.FairyToPartner : Kind.NotAllowed;
+            return isEnemy && rules.PlayerPotionsAtEnemies ? Kind.EnemyVersion : Kind.NotAllowed;
         }
 
         switch (potion.TargetType)
@@ -113,20 +115,20 @@ internal static class TossRules
             case TargetType.AllEnemies:
                 // It hits every creature on the target's side.
                 if (isEnemy) return Kind.AllOnEnemySide;
-                return target.IsPlayer ? Kind.AllOnPlayerSide : Kind.NotAllowed;
+                return target.IsPlayer && rules.HarmPlayers ? Kind.AllOnPlayerSide : Kind.NotAllowed;
 
             case TargetType.AnyEnemy:
                 if (VanillaValid(potion, target)) return Kind.Normal;
-                return target.IsPlayer ? Kind.LiteralHurtsPlayer : Kind.NotAllowed;
+                return target.IsPlayer && rules.HarmPlayers ? Kind.LiteralHurtsPlayer : Kind.NotAllowed;
 
             case TargetType.AnyPlayer:
                 if (VanillaValid(potion, target)) return Kind.Normal;
-                if (!isEnemy) return Kind.NotAllowed;
+                if (!isEnemy || !rules.PlayerPotionsAtEnemies) return Kind.NotAllowed;
                 return ActsOnAnyCreature.Contains(id) ? Kind.LiteralHelpsEnemy : Kind.EnemyVersion;
 
             case TargetType.Self:
                 if (target == owner) return Kind.Normal;
-                if (isEnemy) return Kind.EnemyVersion;
+                if (isEnemy) return rules.PlayerPotionsAtEnemies ? Kind.EnemyVersion : Kind.NotAllowed;
                 if (isOtherPlayer)
                 {
                     return CharacterOnly.TryGetValue(id, out var character) &&

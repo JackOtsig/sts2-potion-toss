@@ -60,7 +60,15 @@ internal static class EnemyVersions
     };
 
     /// <summary>Spec: anything not in the list heals the enemy 5 HP (rarely worth it).</summary>
-    internal static Version For(string id) => Table.TryGetValue(id, out var v) ? v : new Version(Effect.Heal, 5);
+    internal static Version For(string id)
+    {
+        var v = Table.TryGetValue(id, out var listed) ? listed : new Version(Effect.Heal, 5);
+        return v with { A = Scale(v.A), B = Scale(v.B) };
+    }
+
+    /// <summary>The host's "Enemy version amount", rounded, and never down to nothing.</summary>
+    private static int Scale(int amount) =>
+        amount == 0 ? 0 : Math.Max(1, (amount * HostRules.Current.EnemyVersionPercent + 50) / 100);
 
     /// <summary>Only "loses all its Block" helps you; everything else gets the confirm.</summary>
     internal static bool HelpsEnemy(string id) => For(id).Effect != Effect.LoseAllBlock;
