@@ -7,17 +7,16 @@ internal static partial class L
     {
         // The potion menu's Use button, and the confirm buttons
         ["Toss"] = "投掷",
-        ["TOSS"] = "投掷",
-        ["TOSS ANYWAY"] = "仍然投掷",
-        ["CANCEL"] = "取消",
+        ["Toss Anyway"] = "仍然投掷",
+        ["Cancel"] = "取消",
 
         // Drinking or selling outside combat
         ["What do you want to do with {0}?"] = "要如何处理{0}？",
-        ["DRINK"] = "饮用",
-        ["SELL FOR {0} GOLD"] = "以{0}金币出售",
+        ["Drink"] = "饮用",
+        ["Sell for {0} Gold"] = "以{0}金币出售",
         ["Sell {0} for {1} gold?"] = "以{1}金币出售{0}？",
         ["The shopkeeper buys it and the gold is yours. The potion is gone."] = "商人会买下它，金币归你，药水则会消失。",
-        ["SELL"] = "出售",
+        ["Sell"] = "出售",
 
         // "Are you sure?" before a wrong-side toss
         ["Toss {0} at {1}?"] = "向{1}投掷{0}？",

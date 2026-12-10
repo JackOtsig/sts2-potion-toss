@@ -40,6 +40,12 @@ It's meant to stay cooperative. You can toss anything at anyone, but there's nev
 
 **Co-op:** this mod changes gameplay, so everyone in the lobby needs the same version of it or the game won't let them join.
 
+![](docs/image.png)
+
+![](docs/01-ssmm-toss-ask.png)
+
+![](docs/02-ssmm-toss-ask-warning.png)
+
 ## Building
 
 You need the .NET 9 SDK. Run `dotnet build -c Release`. It uses your installed copy of the game if it finds one, and public reference assemblies if it doesn't. The mod is `bin/Release/net9.0/Sts2PotionToss.dll` plus `Sts2PotionToss.json`.

@@ -64,7 +64,7 @@ internal static class TossFlow
             if (canDrink && canSell)
             {
                 int choice = await Confirm.Choose(L.F("What do you want to do with {0}?", PotionName(potion)), "",
-                                                  L.T("DRINK"), L.F("SELL FOR {0} GOLD", Selling.PriceOf(potion)));
+                                                  L.T("Drink"), L.F("Sell for {0} Gold", Selling.PriceOf(potion)));
                 if (choice == 0) Enqueue(holder, potion, potion.Owner.Creature, TossRules.Kind.Normal);
                 else if (choice == 1) { holder.DisableUntilPotionRemoved(); Selling.RequestSale(potion); }
                 return;
@@ -94,7 +94,7 @@ internal static class TossFlow
             if (ModMenuPage.AskBeforeSelling &&
                 !await Confirm.Ask(L.F("Sell {0} for {1} gold?", PotionName(potion), price),
                                    L.T("The shopkeeper buys it and the gold is yours. The potion is gone."),
-                                   L.T("SELL")))
+                                   L.T("Sell")))
                 return;
             holder.DisableUntilPotionRemoved();
             Selling.RequestSale(potion);
@@ -118,11 +118,11 @@ internal static class TossFlow
             EnemyVersions.For(potion.Id.Entry).Effect == EnemyVersions.Effect.LoseAllBlock && target.Block <= 0 &&
             !await Confirm.Ask(Heading(potion, target),
                                L.T("It has no Block right now, so this would do nothing and use up the potion."),
-                               L.T("TOSS ANYWAY")))
+                               L.T("Toss Anyway")))
             return;
 
         if (ModMenuPage.AskBeforeRiskyToss && TossRules.NeedsConfirm(potion, kind) &&
-            !await Confirm.Ask(Heading(potion, target), Warning(potion, target, kind), L.T("TOSS")))
+            !await Confirm.Ask(Heading(potion, target), Warning(potion, target, kind), L.T("Toss")))
         {
             Main.Logger.Info($"Toss of {potion.Id.Entry} at {target.LogName} cancelled.");
             return;

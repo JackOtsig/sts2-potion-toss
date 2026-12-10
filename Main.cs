@@ -23,7 +23,7 @@ namespace Sts2PotionToss;
 public static class Main
 {
     public const string ModId = "Sts2PotionToss";
-    public const string Version = "0.5.0";
+    public const string Version = "0.5.1";
     public const string VerifiedAgainstGameVersion = "0.111.1";
 
     public static StsLogger Logger { get; } = new(ModId, LogType.Generic);
